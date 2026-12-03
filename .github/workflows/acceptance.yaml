@@ -14,6 +14,9 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: '1.23'
+          # The archetype repo has no go.mod (rendered services build inside Docker), so there is
+          # no module cache to restore, and the default cache only warns that it found nothing.
+          cache: false
       - uses: prova-rs/run-action@v1
         with:
           profile: ci
